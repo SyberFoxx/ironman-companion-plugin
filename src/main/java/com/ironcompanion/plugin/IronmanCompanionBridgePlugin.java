@@ -1,5 +1,6 @@
 package com.ironcompanion.plugin;
 
+import com.google.gson.Gson;
 import net.runelite.api.Client;
 import net.runelite.api.GameState;
 import net.runelite.api.Item;
@@ -50,6 +51,11 @@ public class IronmanCompanionBridgePlugin extends Plugin {
     @Inject
     private IronmanCompanionBridgeConfig config;
 
+    @Inject
+    private Gson gson;
+
+    private Gson snapshotGson;
+
     private ScheduledExecutorService executor;
 
     private volatile List<SnapshotWriter.ItemEntry> lastBank;
@@ -59,6 +65,8 @@ public class IronmanCompanionBridgePlugin extends Plugin {
     @Override
     protected void startUp() {
         log.info("Ironman Companion Bridge starting");
+        // Use the client's injected Gson instead of creating a fresh instance.
+        snapshotGson = gson.newBuilder().setPrettyPrinting().create();
         ScheduledExecutorService scheduler = Executors.newSingleThreadScheduledExecutor(runnable -> {
             Thread thread = new Thread(runnable, "ironman-companion-bridge");
             thread.setDaemon(true);
@@ -133,7 +141,7 @@ public class IronmanCompanionBridgePlugin extends Plugin {
         snapshot.bankKnown = bank != null;
         snapshot.questsFinished = collectQuests(QuestState.FINISHED);
         snapshot.questsInProgress = collectQuests(QuestState.IN_PROGRESS);
-        SnapshotWriter.write(snapshot, snapshotPath());
+        SnapshotWriter.write(snapshot, snapshotPath(), snapshotGson);
     }
 
     private Path snapshotPath() {

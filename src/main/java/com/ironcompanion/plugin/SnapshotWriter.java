@@ -1,7 +1,6 @@
 package com.ironcompanion.plugin;
 
 import com.google.gson.Gson;
-import com.google.gson.GsonBuilder;
 
 import java.io.IOException;
 import java.nio.charset.StandardCharsets;
@@ -15,7 +14,6 @@ import java.util.Map;
 
 /** Serializes and atomically writes the snapshot JSON consumed by the Ironman Companion app. */
 final class SnapshotWriter {
-    private static final Gson GSON = new GsonBuilder().setPrettyPrinting().create();
     private static final String DEFAULT_PATH = "~/.runelite/ironman-companion/state.json";
 
     private SnapshotWriter() {
@@ -72,11 +70,11 @@ final class SnapshotWriter {
         return Paths.get(expanded);
     }
 
-    static String encode(Snapshot snapshot) {
-        return GSON.toJson(snapshot);
+    static String encode(Snapshot snapshot, Gson gson) {
+        return gson.toJson(snapshot);
     }
 
-    static void write(Snapshot snapshot, Path path) throws IOException {
+    static void write(Snapshot snapshot, Path path, Gson gson) throws IOException {
         Path absolute = path.toAbsolutePath();
         Path directory = absolute.getParent();
         if (directory != null) {
@@ -84,7 +82,7 @@ final class SnapshotWriter {
         }
         Path temp = Files.createTempFile(directory, "state-", ".tmp");
         try {
-            Files.write(temp, encode(snapshot).getBytes(StandardCharsets.UTF_8));
+            Files.write(temp, encode(snapshot, gson).getBytes(StandardCharsets.UTF_8));
             try {
                 Files.move(temp, absolute, StandardCopyOption.REPLACE_EXISTING, StandardCopyOption.ATOMIC_MOVE);
             } catch (AtomicMoveNotSupportedException e) {
