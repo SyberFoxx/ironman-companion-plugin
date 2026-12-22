@@ -39,8 +39,7 @@ import java.util.concurrent.TimeUnit;
 @PluginDescriptor(
     name = "Ironman Companion Bridge",
     description = "Writes a read-only local snapshot (skills, inventory, bank, quests) for the Ironman Companion app.",
-    tags = {"ironman", "companion", "snapshot"},
-    enabledByDefault = false
+    tags = {"ironman", "companion", "snapshot"}
 )
 public class IronmanCompanionBridgePlugin extends Plugin {
     private static final Logger log = LoggerFactory.getLogger(IronmanCompanionBridgePlugin.class);

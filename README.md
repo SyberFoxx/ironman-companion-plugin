@@ -25,10 +25,8 @@ The path and the interval are configurable in the plugin settings.
 ## Installing
 
 Once the plugin is available in the RuneLite Plugin Hub: open RuneLite, go to Configuration →
-Plugin Hub, search for **Ironman Companion Bridge** and install it. Then enable it in your plugin
-list, log in, and open your bank once.
-
-The plugin is disabled by default; enable it after installing.
+Plugin Hub, search for **Ironman Companion Bridge** and install it. Then log in and open your bank
+once so it can be captured.
 
 ## Building
 
